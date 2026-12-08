@@ -30,7 +30,7 @@ Read `CONTEXT.md` before changing domain language. Read relevant ADRs before str
 
 ## Quality
 
-- Hand-written TypeScript modules should stay below 300 lines when practical. A touched file over 500 lines blocks readiness unless splitting would reduce locality.
+- Hand-written TypeScript modules target 300 non-JSDoc lines or less, with an organization-wide hard limit of 500 non-JSDoc lines (excluding generated files). Before splitting a module, identify its Module, Interface, Implementation, Seam, Depth, Leverage, and Locality, and decompose by real capability into deep modules that pass the deletion test rather than cutting files mechanically.
 - Prefer direct control flow, early returns, schema-derived types, and domain-owned modules.
 - Do not add `any`, broad casts, generic errors, silent fallbacks, pass-through modules, or generic helper folders.
 - Every expected failure uses a tagged Effect error or an explicit Convex error at the framework seam.
